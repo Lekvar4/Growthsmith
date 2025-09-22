@@ -1,0 +1,1694 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>GrowthSmith — Premium Websites. Viral Content. Proven Revenue.</title>
+  <meta name="description" content="GrowthSmith - We build high-converting websites, viral short-form content & growth systems for US/Canada/UK clients. Premium pricing in USD."/>
+  <meta name="theme-color" content="#1DB954" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Enhanced Styles -->
+  <style>
+    :root{
+      --green: #1DB954;
+      --green-light: #1ed760;
+      --green-dark: #169c46;
+      --dark: #0a0a0a;
+      --darker: #050505;
+      --muted: #8b9499;
+      --muted-light: #a1a8ad;
+      --card: #0f1113;
+      --card-hover: #141719;
+      --accent: #00169;
+      --accent-light: #169c46;
+      --border: rgba(255,255,255,0.06);
+      --border-hover: rgba(255,255,255,0.12);
+      --max-width: 1200px;
+      --radius: 16px;
+      --radius-sm: 8px;
+      --glass: rgba(255,255,255,0.04);
+      --glass-strong: rgba(255,255,255,0.08);
+      --shadow: 0 4px 24px rgba(0,0,0,0.4);
+      --shadow-lg: 0 8px 40px rgba(0,0,0,0.6);
+      font-family: 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      --primary: #169c46; /* Added for form styling */
+      --text: #e8eef0; /* Added for form styling */
+    }
+    
+    *{box-sizing:border-box}
+    
+    html,body{
+      height:100%;
+      margin:0;
+      background: radial-gradient(ellipse at top, #0f1419 0%, var(--darker) 50%, var(--dark) 100%);
+      color:#f1f5f7;
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+    
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: 
+        radial-gradient(circle at 20% 80%, rgba(29, 185, 84, 0.03) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(0, 163, 224, 0.03) 0%, transparent 50%);
+      pointer-events: none;
+      z-index: -1;
+    }
+    
+    a{color:var(--green);text-decoration:none;transition:all 0.3s ease}
+    a:hover{color:var(--green-light)}
+    
+    .container{max-width:var(--max-width);margin:0 auto;padding:0 32px;}
+    
+    /* Enhanced Header */
+    header{
+      position:sticky;
+      top:0;
+      background: rgba(10,10,10,0.85);
+      backdrop-filter: blur(20px);
+      border-bottom:1px solid var(--border);
+      z-index:100;
+      transition: all 0.3s ease;
+    }
+    
+    header.scrolled {
+      background: rgba(10,10,10,0.95);
+      border-bottom-color: var(--border-hover);
+      box-shadow: var(--shadow);
+    }
+    
+    .nav-inner{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:24px;
+      max-width:var(--max-width);
+      margin:0 auto;
+      padding:16px 32px;
+    }
+    
+    .brand{display:flex;gap:16px;align-items:center;transition:transform 0.3s ease}
+    .brand:hover{transform:translateY(-1px)}
+    
+    .logo-ico{width:48px;height:48px;display:inline-block;filter:drop-shadow(0 2px 8px rgba(29,185,84,0.3))}
+    
+    .brand h1{font-size:20px;margin:0;font-weight:700;letter-spacing:-0.02em;background:linear-gradient(135deg, #fff 0%, var(--muted-light) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+    
+    nav{display:flex;gap:32px;align-items:center}
+    nav a{
+      color:#e8eef0;
+      font-size:15px;
+      font-weight:500;
+      position:relative;
+      padding:8px 0;
+      transition:all 0.3s ease;
+    }
+    
+    nav a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--green);
+      transition: width 0.3s ease;
+    }
+    
+    nav a:hover::after {
+      width: 100%;
+    }
+    
+    .cta {
+      background:linear-gradient(135deg, var(--green) 0%, var(--green-light) 100%);
+      color:#041014;
+      padding:12px 24px;
+      border-radius:var(--radius-sm);
+      font-weight:600;
+      font-size:14px;
+      transition:all 0.3s ease;
+      box-shadow: 0 2px 12px rgba(29,185,84,0.3);
+      border: none;
+      cursor: pointer;
+    }
+    
+    .cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 20px rgba(29,185,84,0.4);
+      background:linear-gradient(135deg, var(--green-light) 0%, var(--green) 100%);
+    }
+    
+    /* Enhanced Hero */
+    .hero{
+      display:grid;
+      grid-template-columns:1fr 480px;
+      gap:48px;
+      align-items:center;
+      padding:80px 0 120px 0;
+      position:relative;
+    }
+    
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -20%;
+      right: -10%;
+      width: 40%;
+      height: 120%;
+      background: radial-gradient(ellipse, rgba(29,185,84,0.08) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: -1;
+    }
+    
+    .hero h2{
+      font-size:48px;
+      margin:0 0 24px 0;
+      line-height:1.1;
+      font-weight:800;
+      letter-spacing:-0.02em;
+      background:linear-gradient(135deg, #fff 0%, var(--muted-light) 100%);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+      background-clip:text;
+    }
+    
+    .hero p{color:var(--muted);margin:0 0 32px;font-size:18px;line-height:1.6;font-weight:400}
+    .hero .buttons{display:flex;gap:16px;margin-bottom:32px}
+    
+    .btn-secondary {
+      background:transparent;
+      border:2px solid var(--border);
+      padding:12px 24px;
+      border-radius:var(--radius-sm);
+      color:#fff;
+      font-weight:600;
+      transition:all 0.3s ease;
+    }
+    
+    .btn-secondary:hover {
+      border-color:var(--green);
+      background:rgba(29,185,84,0.1);
+      transform:translateY(-2px);
+    }
+    
+    .card{
+      background:var(--card);
+      border-radius:var(--radius);
+      padding:24px;
+      border:1px solid var(--border);
+      transition:all 0.3s ease;
+      backdrop-filter:blur(10px);
+    }
+    
+    .card:hover {
+      border-color:var(--border-hover);
+      background:var(--card-hover);
+      transform:translateY(-2px);
+      box-shadow:var(--shadow);
+    }
+    
+    .hero-visual{display:flex;flex-direction:column;gap:20px}
+    
+    .mock{
+      background:linear-gradient(135deg, var(--glass) 0%, var(--glass-strong) 100%);
+      padding:24px;
+      border-radius:var(--radius);
+      min-height:180px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:var(--muted);
+      font-size:14px;
+      border:1px solid var(--border);
+      transition:all 0.3s ease;
+      position:relative;
+      overflow:hidden;
+    }
+    
+    .mock::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+      transition: left 0.6s ease;
+    }
+    
+    .mock:hover::before {
+      left: 100%;
+    }
+    
+    .tag{
+      display:inline-block;
+      background:rgba(29,185,84,0.1);
+      border:1px solid rgba(29,185,84,0.2);
+      padding:8px 16px;
+      border-radius:999px;
+      color:var(--green);
+      font-weight:600;
+      margin-bottom:16px;
+      font-size:14px;
+    }
+    
+    /* Enhanced Services */
+    .section-header {
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      margin-bottom:32px;
+    }
+    
+    .section-header h2 {
+      font-size:36px;
+      font-weight:700;
+      margin:0;
+      letter-spacing:-0.02em;
+    }
+    
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:24px}
+    
+    .service{
+      padding:32px;
+      border-radius:var(--radius);
+      background:var(--glass);
+      border:1px solid var(--border);
+      transition:all 0.4s ease;
+      position:relative;
+      overflow:hidden;
+    }
+    
+    .service::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: linear-gradient(90deg, var(--green), var(--accent));
+      transform: scaleX(0);
+      transition: transform 0.4s ease;
+    }
+    
+    .service:hover::before {
+      transform: scaleX(1);
+    }
+    
+    .service:hover {
+      border-color:var(--border-hover);
+      background:var(--glass-strong);
+      transform:translateY(-4px);
+      box-shadow:var(--shadow-lg);
+    }
+    
+    .service h4{margin:0 0 16px 0;font-size:20px;font-weight:600}
+    .service p{color:var(--muted);line-height:1.6;margin-bottom:16px}
+    .price{font-weight:700;color:var(--green);font-size:16px}
+    
+    /* Enhanced Packages */
+    .packages{display:flex;gap:24px;margin-top:32px}
+    
+    .pkg{
+      flex:1;
+      border-radius:var(--radius);
+      padding:32px;
+      background:linear-gradient(135deg, var(--glass) 0%, var(--glass-strong) 100%);
+      border:1px solid var(--border);
+      transition:all 0.4s ease;
+      position:relative;
+    }
+    
+    .pkg:hover {
+      border-color:var(--green);
+      transform:translateY(-6px);
+      box-shadow:var(--shadow-lg);
+    }
+    
+    .pkg.featured {
+      border-color:var(--green);
+      background:linear-gradient(135deg, rgba(29,185,84,0.05) 0%, var(--glass-strong) 100%);
+    }
+    
+    .pkg.featured::before {
+      content: 'Most Popular';
+      position: absolute;
+      top: -1px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--green);
+      color: #041014;
+      padding: 6px 16px;
+      border-radius: 0 0 8px 8px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    
+    .pkg h3{margin:0 0 8px;font-size:22px;font-weight:600}
+    .pkg .price-tag{color:var(--green);font-weight:700;font-size:18px;margin-bottom:16px}
+    .pkg ul{padding-left:20px;color:var(--muted);margin:16px 0;line-height:1.6}
+    .pkg li{margin-bottom:8px}
+    
+    /* Enhanced Portfolio */
+    .portfolio{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:32px}
+    
+    .folio-card{
+      background:var(--glass);
+      border-radius:var(--radius);
+      padding:20px;
+      border:1px solid var(--border);
+      transition:all 0.4s ease;
+      overflow:hidden;
+    }
+    
+    .folio-card:hover {
+      border-color:var(--border-hover);
+      transform:translateY(-4px);
+      box-shadow:var(--shadow);
+    }
+    
+    .folio-thumb{
+      height:200px;
+      background:var(--glass);
+      border-radius:var(--radius-sm);
+      overflow:hidden;
+      position:relative;
+      border:1px solid var(--border);
+      transition:all 0.3s ease;
+    }
+    
+    .folio-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: var(--radius-sm);
+      transition: transform 0.3s ease;
+    }
+    
+    .folio-thumb img:hover {
+      transform: scale(1.05);
+    }
+    
+    .folio-overlay {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(transparent, rgba(0,0,0,0.8));
+      color: white;
+      padding: 16px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    
+    .hero-demo {
+      background: var(--glass);
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      transition: all 0.3s ease;
+    }
+    
+    .hero-demo img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+    
+    .hero-demo:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow);
+    }
+    
+    .demo-overlay {
+      padding: 20px;
+      background: var(--glass-strong);
+    }
+    
+    /* Enhanced Footer */
+    footer{
+      padding:48px 0;
+      text-align:center;
+      color:var(--muted);
+      font-size:14px;
+      border-top:1px solid var(--border);
+      margin-top:80px;
+      background:linear-gradient(135deg, var(--glass) 0%, transparent 100%);
+    }
+    
+    /* Enhanced Animations */
+    .fade{
+      opacity:0;
+      transform:translateY(20px);
+      transition:all 0.8s cubic-bezier(0.2,0.9,0.2,0.99);
+    }
+    
+    .fade.show{opacity:1;transform:none}
+    
+    .slide-in-left {
+      opacity:0;
+      transform:translateX(-30px);
+      transition:all 0.8s cubic-bezier(0.2,0.9,0.2,0.99);
+    }
+    
+    .slide-in-left.show {opacity:1;transform:none}
+    
+    .slide-in-right {
+      opacity:0;
+      transform:translateX(30px);
+      transition:all 0.8s cubic-bezier(0.2,0.9,0.2,0.99);
+    }
+    
+    .slide-in-right.show {opacity:1;transform:none}
+    
+    .small{font-size:14px;color:var(--muted);line-height:1.5}
+    .pill{
+      display:inline-block;
+      background:rgba(255,255,255,0.04);
+      border:1px solid var(--border);
+      padding:8px 16px;
+      border-radius:999px;
+      color:var(--muted);
+      font-size:13px;
+    }
+    
+    /* Enhanced mobile menu styles and fixed positioning issues */
+    .mobile-menu {
+      position: fixed;
+      top: 70px;
+      left: 0;
+      width: 100%;
+      height: calc(100vh - 70px);
+      background: rgba(15, 23, 42, 0.98);
+      backdrop-filter: blur(20px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding-top: 60px;
+      gap: 30px;
+      transform: translateX(-100%);
+      transition: transform 0.3s ease;
+      z-index: 999;
+    }
+    
+    .mobile-menu.active {
+      transform: translateX(0);
+    }
+    
+    .mobile-menu a {
+      color: white;
+      text-decoration: none;
+      font-size: 18px;
+      font-weight: 500;
+      padding: 15px 30px;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+      width: 80%;
+      text-align: center;
+    }
+    
+    .mobile-menu a:hover {
+      background: rgba(255, 255, 255, 0.1);
+      transform: translateY(-2px);
+    }
+    
+    .mobile-menu .cta {
+      background: linear-gradient(135deg, #169c46 0%, #1d4ed8 100%);
+      color: white !important;
+      margin-top: 20px;
+    }
+    
+    /* Responsive Enhancements */
+    @media (max-width:1200px){
+      .container { padding: 0 24px; }
+      .hero { gap: 40px; }
+    }
+    
+    @media (max-width:1024px){
+      .hero{grid-template-columns:1fr; padding:60px 0 80px 0; gap:32px;}
+      .hero h2{font-size:40px}
+      .grid{grid-template-columns:repeat(2,1fr)}
+      .portfolio{grid-template-columns:repeat(2,1fr)}
+      .packages{flex-direction:column}
+      .contact-grid{grid-template-columns:1fr}
+    }
+    
+    @media (max-width:768px){
+      :root{--max-width:100%}
+      .container{padding:0 16px}
+      .nav-inner{padding:12px 16px}
+      .hero h2{font-size:28px; line-height: 1.2;}
+      .hero p{font-size:16px;}
+      .grid{grid-template-columns:1fr; gap:16px;}
+      .portfolio{grid-template-columns:1fr;}
+      .packages{gap:16px;}
+      
+      nav { display: none; }
+      .hamburger { display: flex; }
+      
+      .section-header{flex-direction:column;align-items:flex-start;gap:16px}
+      .hero .buttons{flex-direction:column;gap:12px;}
+      .hero .buttons a{text-align:center;}
+      
+      .service, .pkg, .folio-card{padding:20px;}
+      .contact-grid{gap:24px;}
+      
+      .brand h1{font-size:18px;}
+      .brand .small{display:none;}
+    }
+    
+    @media (max-width:480px){
+      .container{padding:0 12px;}
+      .hero h2{font-size:24px;}
+      .hero{padding:40px 0 60px 0;}
+      .service, .pkg, .folio-card{padding:16px;}
+      .nav-inner{padding:8px 12px;}
+    }
+    
+    /* Loading Animation */
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+    
+    .loading {
+      animation: pulse 1.5s ease-in-out infinite;
+    }
+    
+    /* Success States */
+    .success {
+      color: var(--green);
+      background: rgba(29,185,84,0.1);
+      border: 1px solid rgba(29,185,84,0.2);
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      margin-top: 16px;
+    }
+    
+    /* Enhanced testimonials section with better styling */
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+      gap: 30px;
+      margin-top: 40px;
+    }
+    
+    .testimonial-card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(29, 185, 84, 0.2);
+      border-radius: 16px;
+      padding: 30px;
+      backdrop-filter: blur(10px);
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .testimonial-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(29, 185, 84, 0.4);
+      box-shadow: 0 20px 40px rgba(29, 185, 84, 0.1);
+    }
+    
+    .testimonial-header {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+    
+    .client-photo {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid rgba(29, 185, 84, 0.3);
+      transition: all 0.3s ease;
+    }
+    
+    .testimonial-card:hover .client-photo {
+      border-color: rgba(29, 185, 84, 0.6);
+      transform: scale(1.05);
+    }
+    
+    .client-info h4 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 600;
+      color: white;
+    }
+    
+    .client-info p {
+      margin: 5px 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    
+    .rating {
+      font-size: 14px;
+      margin-top: 2px;
+    }
+    
+    .testimonial-text {
+      font-size: 16px;
+      line-height: 1.6;
+      color: rgba(255, 255, 255, 0.9);
+      margin-bottom: 20px;
+      font-style: italic;
+    }
+    
+    .result-highlight {
+      background: linear-gradient(135deg, rgba(29, 185, 84, 0.1), rgba(34, 197, 94, 0.1));
+      border: 1px solid rgba(29, 185, 84, 0.2);
+      border-radius: 8px;
+      padding: 15px;
+      margin-top: 15px;
+    }
+    
+    .result-highlight strong {
+      color: var(--green);
+      font-weight: 700;
+    }
+
+    /* Enhanced contact form styles */
+    .contact-form-header {
+      text-align: center;
+      margin-bottom: 2rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 2px solid var(--green);
+    }
+    
+    .contact-form-header h3 {
+      color: var(--green);
+      margin-bottom: 0.5rem;
+      font-size: 1.5rem;
+    }
+    
+    .contact-form-header p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    
+    .enhanced-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+    
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    
+    .form-group label {
+      font-weight: 600;
+      color: white;
+      font-size: 0.9rem;
+    }
+    
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      padding: 0.875rem;
+      border: 2px solid rgba(255, 255, 255, 0.1);
+      border-radius: 8px;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+      background: rgba(255, 255, 255, 0.05);
+      color: white;
+    }
+    
+    .form-group input::placeholder,
+    .form-group textarea::placeholder {
+      color: rgba(255, 255, 255, 0.6);
+    }
+    
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--green);
+      box-shadow: 0 0 0 3px rgba(29, 185, 84, 0.1);
+      background: rgba(255, 255, 255, 0.08);
+    }
+    
+    .checkbox-group {
+      flex-direction: row;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    
+    .checkbox-label {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      cursor: pointer;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    
+    .checkbox-label input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin: 0;
+      accent-color: var(--green);
+    }
+    
+    .form-submit {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+    
+    .submit-btn {
+      background: linear-gradient(135deg, var(--green), var(--green-light));
+      color: var(--dark);
+      border: none;
+      padding: 1rem 2rem;
+      border-radius: 8px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .submit-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(29, 185, 84, 0.3);
+    }
+    
+    .submit-btn.loading .btn-text {
+      opacity: 0;
+    }
+    
+    .submit-btn.loading .btn-loading {
+      opacity: 1;
+    }
+    
+    .btn-loading {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    
+    .form-status {
+      text-align: center;
+      font-size: 0.9rem;
+    }
+    
+    .form-status.success {
+      color: #10b981;
+      font-weight: 600;
+    }
+    
+    .form-status.error {
+      color: #ef4444;
+      font-weight: 600;
+    }
+    
+    .contact-note {
+      margin-top: 1.5rem;
+      padding: 1rem;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 8px;
+      border-left: 4px solid var(--green);
+      color: var(--muted);
+    }
+    
+    .contact-note p {
+      margin: 0;
+      font-size: 0.9rem;
+    }
+    
+    .contact-info {
+      background: linear-gradient(135deg, var(--card), var(--card-hover));
+      border: 1px solid var(--border);
+      backdrop-filter: blur(10px);
+    }
+    
+    .contact-info-header h4 {
+      color: var(--accent);
+      margin-bottom: 1.5rem;
+      text-align: center;
+      font-size: 1.3rem;
+    }
+    
+    .info-section {
+      margin-bottom: 1.5rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+    
+    .info-section:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+    }
+
+    .info-section h5 {
+      color: var(--accent);
+      margin-bottom: 0.8rem;
+      font-size: 1.1rem;
+    }
+
+    .info-section p, .info-section li {
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .info-section ol, .info-section ul {
+      padding-left: 1.2rem;
+    }
+
+    .info-section ol li, .info-section ul li {
+      margin-bottom: 0.5rem;
+    }
+
+    .guarantee {
+      background: linear-gradient(135deg, rgba(0, 163, 224, 0.1), rgba(0, 163, 224, 0.05));
+      padding: 1rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(0, 163, 224, 0.2);
+    }
+
+    .contact-direct {
+      background: var(--glass);
+      padding: 1rem;
+      border-radius: var(--radius-sm);
+      margin-top: 1rem;
+    }
+
+    .contact-direct h5 {
+      color: var(--accent);
+      margin-bottom: 0.8rem;
+    }
+
+    .contact-direct p {
+      color: var(--text);
+      margin: 0.3rem 0;
+    }
+    
+    /* Mobile responsiveness for contact form */
+    @media (max-width: 768px) {
+      .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+      
+      .form-group input,
+      .form-group select,
+      .form-group textarea {
+        font-size: 16px; /* Prevents zoom on iOS */
+      }
+      
+      .submit-btn {
+        padding: 1rem;
+        font-size: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Enhanced Header -->
+  <header id="header">
+    <div class="nav-inner container">
+      <a class="brand" href="#top" aria-label="GrowthSmith home">
+        <!-- Enhanced SVG logo -->
+        <svg class="logo-ico" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="false">
+          <defs>
+            <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" style="stop-color:#1DB954;stop-opacity:1" />
+              <stop offset="100%" style="stop-color:#1ed760;stop-opacity:1" />
+            </linearGradient>
+          </defs>
+          <rect x="10" y="60" width="80" height="18" rx="4" fill="#071014"></rect>
+          <path d="M25 60 L40 30 L60 30 L75 60 Z" fill="#111418"></path>
+          <path d="M48 18 L52 18 L52 42 L48 42 Z" fill="url(#logoGradient)"></path>
+          <path d="M36 42 L64 42 L50 6 Z" fill="url(#logoGradient)" opacity="0.95"></path>
+        </svg>
+        <div>
+          <h1>GrowthSmith</h1>
+          <div class="small">Premium Websites · Viral Content · Proven Revenue</div>
+        </div>
+      </a>
+
+      <nav aria-label="Main navigation">
+        <!-- Fix navigation links to scroll to correct sections -->
+        <a href="#services" onclick="scrollToSection('services')">Services</a>
+        <a href="#packages" onclick="scrollToSection('packages')">Packages</a>
+        <a href="#portfolio" onclick="scrollToSection('portfolio')">Portfolio</a>
+        <a href="#contact" onclick="scrollToSection('contact')">Contact</a>
+      </nav>
+      
+      <div class="hamburger" id="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+
+      <div>
+        <a class="cta" href="#contact">Book Free Strategy Call</a>
+      </div>
+    </div>
+    
+    <div class="mobile-menu" id="mobileMenu">
+      <!-- Fix mobile menu links to scroll to correct sections -->
+      <a href="#services" onclick="scrollToSection('services'); closeMobileMenu()">Services</a>
+      <a href="#packages" onclick="scrollToSection('packages'); closeMobileMenu()">Packages</a>
+      <a href="#portfolio" onclick="scrollToSection('portfolio'); closeMobileMenu()">Portfolio</a>
+      <a href="#contact" onclick="scrollToSection('contact'); closeMobileMenu()">Contact</a>
+      <a class="cta" href="#contact" onclick="scrollToSection('contact'); closeMobileMenu()">Book Free Strategy Call</a>
+    </div>
+  </header>
+
+  <!-- Enhanced Hero -->
+  <main id="top" class="container">
+    <section class="hero">
+      <div class="slide-in-left">
+        <span class="tag">Trusted by 200+ US • Canada • UK clients</span>
+        <h2 class="fade show">We build high-converting websites and viral content that transform visitors into loyal customers.</h2>
+        <p class="small fade show">GrowthSmith helps ambitious coaches, local businesses and ecommerce brands scale with precision: premium websites that convert, viral short-form content that engages, and growth systems that deliver results. We work exclusively in USD with clients in USA (30%), Canada+UK (50%), and select international markets (20%).</p>
+        <div class="buttons fade show">
+          <!-- Fix Book Free Strategy Call buttons to scroll to contact -->
+          <button class="cta" onclick="scrollToSection('contact')">Book Free Strategy Call</button>
+          <button class="cta secondary" onclick="scrollToSection('portfolio')">View Our Work</button>
+        </div>
+
+        <div style="margin-top:32px" class="small fade show">Ready for rapid growth? Book a 15-minute strategy call and we'll send you a personalized 90-second screen recording with three conversion wins for your current site.</div>
+
+        <div style="margin-top:24px" class="card small fade show">
+          <strong>Our 30-day guarantee:</strong> We deliver measurable results or provide a full refund. Start with our premium audit → convert to high-value retainer partnership.
+        </div>
+      </div>
+
+      <aside class="hero-visual slide-in-right">
+        <div class="hero-demo fade show">
+          <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=500&h=300&fit=crop&crop=center" alt="Modern website dashboard showing analytics and conversion metrics" />
+          <div class="demo-overlay">
+            <div style="font-weight:700;font-size:16px">VisionStyle Pro — Live Demo</div>
+            <div class="small" style="margin-top:8px">Premium landing page + mobile optimization — 340% conversion increase</div>
+          </div>
+        </div>
+
+        <div class="hero-demo fade show">
+          <img src="https://images.unsplash.com/photo-1611224923853-80b023f02d71?w=500&h=300&fit=crop&crop=center" alt="Social media content creation workspace with viral video editing" />
+          <div class="demo-overlay">
+            <div style="font-weight:700;font-size:16px">Viral Content Suite</div>
+            <div class="small" style="margin-top:8px">Short-form strategy + editing — 2.3M+ views generated</div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Enhanced Services -->
+    <section id="services" style="margin-top:120px">
+      <div class="section-header">
+        <h2>Premium Services</h2>
+        <div class="pill">Target markets: USA 30% • Canada+UK 50% • International 20%</div>
+      </div>
+
+      <div class="grid fade show">
+        <div class="service">
+          <h4>High-Converting Websites</h4>
+          <p class="small">Premium, lightning-fast websites built for conversion. Advanced SEO, CMS integration, and mobile-first design that turns visitors into customers.</p>
+          <div class="price small">$500 – $2,500 (based on complexity)</div>
+        </div>
+
+        <div class="service">
+          <h4>Viral Content Creation</h4>
+          <p class="small">Strategic short-form content for Reels/TikTok with proven hooks, trend analysis, and engagement optimization to maximize reach and conversions.</p>
+          <div class="price small">$200 / month – $800 / month</div>
+        </div>
+
+        <div class="service">
+          <h4>Growth System Integration</h4>
+          <p class="small">Complete funnel setup with email automation, advanced analytics, conversion tracking, and retention systems that scale your business.</p>
+          <div class="price small">$300 – $1,200 (implementation)</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Enhanced Packages -->
+    <section id="packages" style="margin-top:80px">
+      <div class="section-header">
+        <h2>Premium Packages (USD)</h2>
+      </div>
+      <div class="packages">
+        <div class="pkg fade show">
+          <h3>Growth Starter</h3>
+          <div class="price-tag">$500 — One-time</div>
+          <ul>
+            <li>Premium 1-page conversion site</li>
+            <li>10 branded social templates</li>
+            <li>14-day optimization + CTA setup</li>
+            <li>Basic analytics integration</li>
+          </ul>
+          <div style="margin-top:16px"><a href="#contact" class="cta">Start Growth</a></div>
+        </div>
+
+        <div class="pkg featured fade show">
+          <h3>Viral Boost Pro</h3>
+          <div class="price-tag">$300 / month — Retainer</div>
+          <ul>
+            <li>16 high-quality short-form videos</li>
+            <li>Strategic posting + engagement</li>
+            <li>Trend analysis + hook optimization</li>
+            <li>Monthly performance deep-dive</li>
+          </ul>
+          <div style="margin-top:16px"><a href="#contact" class="cta">Go Viral</a></div>
+        </div>
+
+        <div class="pkg fade show">
+          <h3>Enterprise Growth</h3>
+          <div class="price-tag">$1,200+ — Custom</div>
+          <ul>
+            <li>Full website (5–8 pages)</li>
+            <li>24 premium videos / month</li>
+            <li>Complete funnel + automation</li>
+            <li>Dedicated growth strategist</li>
+          </ul>
+          <div style="margin-top:16px"><a href="#contact" class="cta">Scale Enterprise</a></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Enhanced Portfolio -->
+    <section id="portfolio" style="margin-top:80px">
+      <div class="section-header">
+        <h2>Success Stories</h2>
+      </div>
+      <div class="portfolio fade show">
+        <div class="folio-card">
+          <div class="folio-thumb">
+            <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=400&h=300&fit=crop&crop=center" alt="Modern e-commerce website with clean design and high conversion rates" />
+            <div class="folio-overlay">VisionStyle Pro — Premium retail conversion</div>
+          </div>
+          <div style="margin-top:16px"><strong>Result:</strong> 340% conversion increase + mobile optimization</div>
+        </div>
+
+        <div class="folio-card">
+          <div class="folio-thumb">
+            <img src="https://images.unsplash.com/photo-1611162617474-5b21e879e113?w=400&h=300&fit=crop&crop=center" alt="Viral social media content dashboard showing engagement metrics" />
+            <div class="folio-overlay">OrderInScene — Viral content strategy</div>
+          </div>
+          <div style="margin-top:16px"><strong>Result:</strong> 2.3M+ views + 450% engagement boost</div>
+        </div>
+
+        <div class="folio-card">
+          <div class="folio-thumb">
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=300&fit=crop&crop=center" alt="Professional developer portfolio website with modern design" />
+            <div class="folio-overlay">LekvarDev — Complete brand transformation</div>
+          </div>
+          <div style="margin-top:16px"><strong>Result:</strong> Premium portfolio + 200% lead increase</div>
+        </div>
+
+        <div class="folio-card">
+          <div class="folio-thumb">
+            <img src="https://images.unsplash.com/photo-1551650975-87deedd944c3?w=400&h=300&fit=crop&crop=center" alt="Business coaching website with professional branding" />
+            <div class="folio-overlay">CoachPro Elite — Business coaching site</div>
+          </div>
+          <div style="margin-top:16px"><strong>Result:</strong> $50K+ bookings in 3 weeks</div>
+        </div>
+
+        <div class="folio-card">
+          <div class="folio-thumb">
+            <img src="https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=400&h=300&fit=crop&crop=center" alt="Restaurant website with online ordering system" />
+            <div class="folio-overlay">TasteBud Local — Restaurant chain</div>
+          </div>
+          <div style="margin-top:16px"><strong>Result:</strong> 280% online orders + delivery integration</div>
+        </div>
+
+        <div class="folio-card">
+          <div class="folio-thumb">
+            <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=400&h=300&fit=crop&crop=center" alt="SaaS application dashboard with user analytics" />
+            <div class="folio-overlay">DataFlow SaaS — B2B platform</div>
+          </div>
+          <div style="margin-top:16px"><strong>Result:</strong> 150% user retention + premium features</div>
+        </div>
+      </div>
+      <div style="margin-top:20px" class="small">Want to see live results? Book a strategy call and we'll send you a 90-second screen recording with three conversion wins for your current site.</div>
+    </section>
+
+    <!-- Enhanced About -->
+    <section style="margin-top:80px">
+      <div class="section-header">
+        <h2>Why Choose GrowthSmith</h2>
+      </div>
+      <div class="card small fade show">
+        We combine advanced web development with viral content strategy — delivering complete growth systems that don't just look premium, but convert visitors into high-value customers. We work exclusively in USD and prioritize clients in USA, Canada & UK markets for maximum ROI and long-term partnerships.
+      </div>
+    </section>
+
+    <!-- Enhanced Testimonials -->
+    <section style="margin-top:60px">
+      <div class="section-header">
+        <h2>Client Success Stories</h2>
+        <p>Real results from real businesses we've helped transform</p>
+      </div>
+      
+      <!-- Complete testimonials redesign with real photos and detailed stories -->
+      <div class="testimonials-grid">
+        <div class="testimonial-card fade show">
+          <div class="testimonial-header">
+            <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?w=150&h=150&fit=crop&crop=face" alt="Sarah Martinez" class="client-photo">
+            <div class="client-info">
+              <h4>Sarah Martinez</h4>
+              <p>Business Coach • Miami, FL</p>
+              <div class="rating">⭐⭐⭐⭐⭐</div>
+            </div>
+          </div>
+          <div class="testimonial-text">
+            "GrowthSmith completely transformed our online presence. Within 3 weeks of launching our new website and content strategy, we went from 2-3 inquiries per month to booking $50K+ in coaching packages. The conversion-focused design and compelling copy they created turned our visitors into paying clients."
+          </div>
+          <div class="result-highlight">
+            <strong>Result: 2,400% increase in monthly bookings</strong>
+          </div>
+        </div>
+
+        <div class="testimonial-card fade show">
+          <div class="testimonial-header">
+            <img src="https://images.unsplash.com/photo-1472099644761-15a19d654956?w=150&h=150&fit=crop&crop=face" alt="James Thompson" class="client-photo">
+            <div class="client-info">
+              <h4>James Thompson</h4>
+              <p>Salon Owner • London, UK</p>
+              <div class="rating">⭐⭐⭐⭐⭐</div>
+            </div>
+          </div>
+          <div class="testimonial-text">
+            "We were struggling to stand out in a crowded market. GrowthSmith's viral content strategy and website redesign boosted our social media reach by 450% and doubled our monthly revenue. Their team understands what makes content shareable and converts."
+          </div>
+          <div class="result-highlight">
+            <strong>Result: 450% reach increase, 100% revenue growth</strong>
+          </div>
+        </div>
+
+        <div class="testimonial-card fade show">
+          <div class="testimonial-header">
+            <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=150&h=150&fit=crop&crop=face" alt="Maria Rodriguez" class="client-photo">
+            <div class="client-info">
+              <h4>Maria Rodriguez</h4>
+              <p>E-commerce Founder • Austin, TX</p>
+              <div class="rating">⭐⭐⭐⭐⭐</div>
+            </div>
+          </div>
+          <div class="testimonial-text">
+            "Our online store was getting traffic but no sales. GrowthSmith redesigned our product pages and checkout flow, then created a content marketing strategy that positioned us as industry experts. Sales increased 320% in just 2 months."
+          </div>
+          <div class="result-highlight">
+            <strong>Result: 320% sales increase in 8 weeks</strong>
+          </div>
+        </div>
+
+        <div class="testimonial-card fade show">
+          <div class="testimonial-header">
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&h=150&fit=crop&crop=face" alt="David Chen" class="client-photo">
+            <div class="client-info">
+              <h4>David Chen</h4>
+              <p>Tech Startup CEO • San Francisco, CA</p>
+              <div class="rating">⭐⭐⭐⭐⭐</div>
+            </div>
+          </div>
+          <div class="testimonial-text">
+            "As a startup, we needed to make every marketing dollar count. GrowthSmith's data-driven approach to our website and content strategy helped us secure $2M in Series A funding. Their work directly contributed to our investor presentations and credibility."
+          </div>
+          <div class="result-highlight">
+            <strong>Result: $2M Series A funding secured</strong>
+          </div>
+        </div>
+
+        <div class="testimonial-card fade show">
+          <div class="testimonial-header">
+            <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=150&h=150&fit=crop&crop=face" alt="Lisa Park" class="client-photo">
+            <div class="client-info">
+              <h4>Lisa Park</h4>
+              <p>Fitness Studio Owner • Seattle, WA</p>
+              <div class="rating">⭐⭐⭐⭐⭐</div>
+            </div>
+          </div>
+          <div class="testimonial-text">
+            "We were losing clients to bigger gym chains. GrowthSmith helped us create a premium brand identity and website that showcases our personalized approach. Membership sign-ups increased 180% and our retention rate improved dramatically."
+          </div>
+          <div class="result-highlight">
+            <strong>Result: 180% increase in new memberships</strong>
+          </div>
+        </div>
+
+        <div class="testimonial-card fade show">
+          <div class="testimonial-header">
+            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150&h=150&fit=crop&crop=face" alt="Michael Johnson" class="client-photo">
+            <div class="client-info">
+              <h4>Michael Johnson</h4>
+              <p>Restaurant Owner • Chicago, IL</p>
+              <div class="rating">⭐⭐⭐⭐⭐</div>
+            </div>
+          </div>
+          <div class="testimonial-text">
+            "Post-pandemic, we needed to rebuild our customer base. GrowthSmith's local SEO strategy and mouth-watering content marketing brought customers back. We're now busier than ever with a 6-week waiting list for weekend reservations."
+          </div>
+          <div class="result-highlight">
+            <strong>Result: 6-week booking waitlist achieved</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Enhanced Contact -->
+    <section id="contact" style="margin-top:80px">
+      <div class="section-header">
+        <h2>Book Your Free Strategy Call</h2>
+        <p>Ready to transform your business? Let's discuss your growth goals and create a custom strategy that delivers results.</p>
+      </div>
+      <div class="contact-grid">
+        <div class="card fade show">
+          <!-- Enhanced contact form with better styling and validation -->
+          <div class="contact-form-header">
+            <h3>Get Started Today</h3>
+            <p>Fill out the form below and we'll get back to you within 24 hours with a personalized strategy.</p>
+          </div>
+          
+          <form id="contactForm" action="https://formspree.io/f/xjkkprdq" method="POST" class="enhanced-form">
+            <div class="form-group">
+              <label for="name">Full Name *</label>
+              <input type="text" id="name" name="name" placeholder="Enter your full name" required />
+            </div>
+            
+            <div class="form-group">
+              <label for="email">Email Address *</label>
+              <input type="email" id="email" name="email" placeholder="your@email.com" required />
+            </div>
+            
+            <div class="form-group">
+              <label for="phone">Phone Number</label>
+              <input type="tel" id="phone" name="phone" placeholder="+1 (555) 123-4567" />
+            </div>
+            
+            <div class="form-group">
+              <label for="company">Company/Website</label>
+              <input type="text" id="company" name="company" placeholder="Your company name or website URL" />
+            </div>
+            
+            <div class="form-group">
+              <label for="package">Service Interest</label>
+              <select id="package" name="package" required>
+                <option value="">Select your primary interest</option>
+                <option value="growth-starter">Growth Starter Package — $500</option>
+                <option value="viral-boost">Viral Boost Pro — $300/mo</option>
+                <option value="enterprise">Enterprise Growth — $1,200+</option>
+                <option value="custom">Custom Strategy Consultation</option>
+                <option value="website">Website Development</option>
+                <option value="content">Content Creation</option>
+              </select>
+            </div>
+            
+            <div class="form-group">
+              <label for="budget">Monthly Marketing Budget</label>
+              <select id="budget" name="budget">
+                <option value="">Select your budget range</option>
+                <option value="under-1k">Under $1,000</option>
+                <option value="1k-5k">$1,000 - $5,000</option>
+                <option value="5k-10k">$5,000 - $10,000</option>
+                <option value="10k-plus">$10,000+</option>
+              </select>
+            </div>
+            
+            <div class="form-group">
+              <label for="message">Tell Us About Your Goals *</label>
+              <textarea id="message" name="message" placeholder="Describe your current challenges and what you'd like to achieve. The more details you provide, the better we can help you." rows="5" required></textarea>
+            </div>
+            
+            <div class="form-group checkbox-group">
+              <label class="checkbox-label">
+                <input type="checkbox" name="newsletter" value="yes">
+                <span class="checkmark"></span>
+                Yes, I'd like to receive growth tips and case studies via email
+              </label>
+            </div>
+            
+            <div class="form-submit">
+              <button type="submit" class="submit-btn">
+                <span class="btn-text">Send My Request</span>
+                <span class="btn-loading">Sending...</span>
+              </button>
+              <div class="form-status" id="formStatus"></div>
+            </div>
+            
+            <input type="hidden" name="_subject" value="New GrowthSmith Premium Lead" />
+            <input type="hidden" name="_next" value="thank-you" />
+          </form>
+          
+          <div class="contact-note">
+            <p><strong>Prefer to talk directly?</strong> Include your phone number above and we'll call you within 24 hours. We respect your time and privacy.</p>
+          </div>
+        </div>
+
+        <aside class="card fade show contact-info">
+          <div class="contact-info-header">
+            <h4>Why Choose GrowthSmith?</h4>
+          </div>
+          
+          <div class="info-section">
+            <h5>🚀 Our Premium Process</h5>
+            <ol>
+              <li>Free 30-minute strategy call to understand your goals</li>
+              <li>Custom proposal with guaranteed deliverables</li>
+              <li>Fast delivery (7-21 days based on scope)</li>
+              <li>30-day optimization period with ongoing support</li>
+              <li>Measurable results or full refund guarantee</li>
+            </ol>
+          </div>
+
+          <div class="info-section">
+            <h5>💳 Payment Options</h5>
+            <p>We accept all major payment methods including PayPal, Stripe, Wire Transfer, and cryptocurrency. All pricing in USD.</p>
+          </div>
+
+          <div class="info-section">
+            <h5>🌍 Global Reach</h5>
+            <ul>
+              <li>USA & Canada: 60% of our clients</li>
+              <li>UK & Europe: 25% of our clients</li>
+              <li>International: 15% of our clients</li>
+            </ul>
+          </div>
+
+          <div class="info-section guarantee">
+            <h5>✅ Our Guarantee</h5>
+            <p>We guarantee measurable results within 30 days or provide a full refund. Your success is our reputation.</p>
+          </div>
+          
+          <div class="contact-direct">
+            <h5>Direct Contact</h5>
+            <p>Email: hello@growthsmith.com</p>
+            <p>Response time: Within 24 hours</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Enhanced Footer -->
+    <footer>
+      <div class="small">© <strong>GrowthSmith</strong> — Premium Websites · Viral Content · Proven Revenue</div>
+      <div style="margin-top:12px" class="small">Built by our expert team — contact via form above. All pricing in USD. Premium results guaranteed.</div>
+    </footer>
+  </main>
+
+  <!-- Enhanced Scripts -->
+  <script>
+    function scrollToSection(sectionId) {
+      const section = document.getElementById(sectionId);
+      if (section) {
+        const headerHeight = 80;
+        const sectionTop = section.offsetTop - headerHeight;
+        
+        window.scrollTo({
+          top: sectionTop,
+          behavior: 'smooth'
+        });
+      }
+    }
+
+    function toggleMobileMenu() {
+      const mobileMenu = document.getElementById('mobileMenu');
+      const hamburger = document.querySelector('.hamburger');
+      
+      if (mobileMenu && hamburger) {
+        mobileMenu.classList.toggle('active');
+        hamburger.classList.toggle('active');
+        
+        // Prevent body scroll when menu is open
+        if (mobileMenu.classList.contains('active')) {
+          document.body.style.overflow = 'hidden';
+        } else {
+          document.body.style.overflow = '';
+        }
+      }
+    }
+
+    function closeMobileMenu() {
+      const mobileMenu = document.getElementById('mobileMenu');
+      const hamburger = document.querySelector('.hamburger');
+      
+      if (mobileMenu && hamburger) {
+        mobileMenu.classList.remove('active');
+        hamburger.classList.remove('active');
+        document.body.style.overflow = '';
+      }
+    }
+
+    // Add click handlers to hamburger icon
+    const hamburger = document.getElementById('hamburger');
+    if (hamburger) {
+      hamburger.addEventListener('click', toggleMobileMenu);
+    }
+    
+    // Close mobile menu on escape key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && document.getElementById('mobileMenu').classList.contains('active')) {
+        closeMobileMenu();
+      }
+    });
+
+    // Enhanced header scroll effect
+    const header = document.getElementById('header');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 100) {
+        header.classList.add('scrolled');
+      } else {
+        header.classList.remove('scrolled');
+      }
+    });
+
+    const form = document.getElementById('contactForm');
+    const status = document.getElementById('formStatus');
+    
+    if(form) {
+      // Add real-time validation
+      const inputs = form.querySelectorAll('input[required], select[required], textarea[required]');
+      inputs.forEach(input => {
+        input.addEventListener('blur', validateField);
+        input.addEventListener('input', clearFieldError);
+      });
+      
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        
+        const submitBtn = form.querySelector('.submit-btn');
+        const btnText = submitBtn.querySelector('.btn-text');
+        const btnLoading = submitBtn.querySelector('.btn-loading');
+        
+        // Validate all fields
+        let isValid = true;
+        inputs.forEach(input => {
+          if (!validateField({ target: input })) {
+            isValid = false;
+          }
+        });
+        
+        if (!isValid) {
+          status.textContent = 'Please fill in all required fields correctly.';
+          status.className = 'form-status error';
+          return;
+        }
+        
+        // Show loading state
+        submitBtn.classList.add('loading');
+        submitBtn.disabled = true;
+        status.textContent = 'Sending your request...';
+        status.className = 'form-status';
+        
+        try {
+          // Submit to Formspree
+          const formData = new FormData(form);
+          const response = await fetch(form.action, {
+            method: 'POST',
+            body: formData,
+            headers: {
+              'Accept': 'application/json'
+            }
+          });
+          
+          if (response.ok) {
+            status.innerHTML = '✅ Success! We\'ll contact you within 24 hours with your strategy call details.';
+            status.className = 'form-status success';
+            form.reset();
+          } else {
+            throw new Error('Network response was not ok');
+          }
+        } catch (error) {
+          status.textContent = 'There was an error sending your message. Please try again or email us directly.';
+          status.className = 'form-status error';
+        } finally {
+          submitBtn.classList.remove('loading');
+          submitBtn.disabled = false;
+        }
+      });
+    }
+    
+    function validateField(e) {
+      const field = e.target;
+      const value = field.value.trim();
+      let isValid = true;
+      
+      // Remove existing error styling
+      field.style.borderColor = '';
+      
+      if (field.hasAttribute('required') && !value) {
+        field.style.borderColor = '#ef4444';
+        isValid = false;
+      } else if (field.type === 'email' && value && !isValidEmail(value)) {
+        field.style.borderColor = '#ef4444';
+        isValid = false;
+      }
+      
+      return isValid;
+    }
+    
+    function clearFieldError(e) {
+      const field = e.target;
+      if (field.style.borderColor === 'rgb(239, 68, 68)') {
+        field.style.borderColor = '';
+      }
+    }
+    
+    function isValidEmail(email) {
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      return emailRegex.test(email);
+    }
+
+    // Add click handlers to all strategy call buttons
+    document.addEventListener('DOMContentLoaded', function() {
+      const strategyButtons = document.querySelectorAll('a[href="#contact"], button[onclick*="scrollToSection(\'contact\')"]');
+      strategyButtons.forEach(button => {
+        button.addEventListener('click', function(e) {
+          e.preventDefault(); // Prevent default if it's an anchor link
+          scrollToSection('contact');
+          
+          // Close mobile menu if open
+          const mobileMenu = document.getElementById('mobileMenu');
+          if (mobileMenu && mobileMenu.classList.contains('active')) {
+            closeMobileMenu();
+          }
+        });
+      });
+    });
+
+    // Enhanced intersection observer with staggered animations
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach((entry, index) => {
+        if(entry.isIntersecting) {
+          setTimeout(() => {
+            entry.target.classList.add('show');
+          }, index * 100); // Stagger animations
+        }
+      });
+    }, observerOptions);
+
+    // Observe all animated elements
+    document.querySelectorAll('.fade, .slide-in-left, .slide-in-right').forEach(el => {
+      observer.observe(el);
+    });
+
+    // Enhanced loading performance
+    window.addEventListener('load', () => {
+      document.body.classList.add('loaded');
+      
+      // Lazy load images for better performance
+      const images = document.querySelectorAll('img[data-src]');
+      const imageObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const img = entry.target;
+            img.src = img.dataset.src;
+            img.removeAttribute('data-src');
+            imageObserver.unobserve(img);
+          }
+        });
+      });
+      
+      images.forEach(img => imageObserver.observe(img));
+    });
+
+    // Add some interactive micro-animations
+    document.querySelectorAll('.service, .pkg, .folio-card').forEach(card => {
+      card.addEventListener('mouseenter', () => {
+        if (window.innerWidth > 768) { // Only on desktop
+          card.style.transform = 'translateY(-6px) scale(1.02)';
+        }
+      });
+      
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = '';
+      });
+    });
+
+    // Handle window resize for mobile menu
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 768 && document.getElementById('mobileMenu').classList.contains('active')) {
+        closeMobileMenu();
+      }
+    });
+
+    // Error handling for images
+    document.querySelectorAll('img').forEach(img => {
+      img.addEventListener('error', function() {
+        console.log('[v0] Image failed to load:', this.src);
+        this.style.display = 'none';
+        const parent = this.closest('.folio-thumb, .hero-demo, .testimonial-card');
+        if (parent) {
+          if (this.classList.contains('client-photo')) {
+            // For client photos, show initials
+            const name = this.alt || 'Client';
+            const initials = name.split(' ').map(n => n[0]).join('');
+            const fallback = document.createElement('div');
+            fallback.style.cssText = `
+              width: 60px; height: 60px; border-radius: 50%; 
+              background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+              display: flex; align-items: center; justify-content: center;
+              color: white; font-weight: bold; font-size: 20px;
+              border: 3px solid rgba(59, 130, 246, 0.3);
+            `;
+            fallback.textContent = initials;
+            this.parentNode.replaceChild(fallback, this);
+          } else {
+            parent.style.background = 'linear-gradient(135deg, var(--glass) 0%, var(--glass-strong) 100%)';
+            if (!parent.querySelector('.fallback-text')) {
+              const fallback = document.createElement('div');
+              fallback.className = 'fallback-text';
+              fallback.style.cssText = 'display:flex;align-items:center;justify-content:center;height:100%;color:var(--muted);font-size:14px;';
+              fallback.textContent = 'Preview Image';
+              parent.appendChild(fallback);
+            }
+          }
+        }
+      });
+    });
+  </script>
+</body>
+</html>
+
+
+
+
+
+
