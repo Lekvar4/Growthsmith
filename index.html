@@ -104,7 +104,8 @@
     
     nav{display:flex;gap:32px;align-items:center}
     nav a{
-      color:#e8eef0;
+      /* Updated menu colors to match website theme */
+      color: var(--green);
       font-size:15px;
       font-weight:500;
       position:relative;
@@ -119,8 +120,12 @@
       left: 0;
       width: 0;
       height: 2px;
-      background: var(--green);
+      background: var(--green-light);
       transition: width 0.3s ease;
+    }
+    
+    nav a:hover {
+      color: var(--green-light);
     }
     
     nav a:hover::after {
@@ -505,7 +510,8 @@
     }
     
     .mobile-menu a {
-      color: white;
+      /* Updated mobile menu colors to match website theme */
+      color: var(--green);
       text-decoration: none;
       font-size: 18px;
       font-weight: 500;
@@ -517,13 +523,14 @@
     }
     
     .mobile-menu a:hover {
-      background: rgba(255, 255, 255, 0.1);
+      background: rgba(29, 185, 84, 0.1);
+      color: var(--green-light);
       transform: translateY(-2px);
     }
     
     .mobile-menu .cta {
-      background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
-      color: white !important;
+      background: linear-gradient(135deg, var(--green) 0%, var(--green-light) 100%);
+      color: var(--dark) !important;
       margin-top: 20px;
     }
     
@@ -1474,7 +1481,6 @@
     }
 
     document.addEventListener('DOMContentLoaded', function() {
-      // Handle all internal anchor links
       const anchorLinks = document.querySelectorAll('a[href^="#"]');
       anchorLinks.forEach(link => {
         link.addEventListener('click', function(e) {
@@ -1487,9 +1493,31 @@
             closeMobileMenu();
           }
           
-          // Scroll to section
-          if (targetId) {
+          // Scroll to section with proper mapping
+          if (targetId === 'portfolio' || targetId === 'work') {
+            scrollToSection('portfolio');
+          } else if (targetId === 'contact') {
+            scrollToSection('contact');
+          } else if (targetId === 'services') {
+            scrollToSection('services');
+          } else if (targetId === 'packages') {
+            scrollToSection('packages');
+          } else if (targetId) {
             scrollToSection(targetId);
+          }
+        });
+      });
+      
+      const viewWorkButtons = document.querySelectorAll('a[href="#portfolio"], .btn-secondary');
+      viewWorkButtons.forEach(button => {
+        button.addEventListener('click', function(e) {
+          e.preventDefault();
+          scrollToSection('portfolio');
+          
+          // Close mobile menu if open
+          const mobileMenu = document.getElementById('mobileMenu');
+          if (mobileMenu && mobileMenu.classList.contains('active')) {
+            closeMobileMenu();
           }
         });
       });
