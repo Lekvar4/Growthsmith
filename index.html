@@ -22,8 +22,8 @@
       --muted-light: #a1a8ad;
       --card: #0f1113;
       --card-hover: #141719;
-      --accent: #00169;
-      --accent-light: #169c46;
+      --accent: #00A3E0;
+      --accent-light: #1fb3f0;
       --border: rgba(255,255,255,0.06);
       --border-hover: rgba(255,255,255,0.12);
       --max-width: 1200px;
@@ -34,7 +34,7 @@
       --shadow: 0 4px 24px rgba(0,0,0,0.4);
       --shadow-lg: 0 8px 40px rgba(0,0,0,0.6);
       font-family: 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
-      --primary: #169c46; /* Added for form styling */
+      --primary: #00A3E0; /* Added for form styling */
       --text: #e8eef0; /* Added for form styling */
     }
     
@@ -522,12 +522,41 @@
     }
     
     .mobile-menu .cta {
-      background: linear-gradient(135deg, #169c46 0%, #1d4ed8 100%);
+      background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
       color: white !important;
       margin-top: 20px;
     }
     
-    /* Responsive Enhancements */
+    /* Fix mobile header button wrapping and improve mobile menu */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+      padding: 8px;
+      gap: 4px;
+    }
+    
+    .hamburger span {
+      width: 24px;
+      height: 3px;
+      background: white;
+      transition: all 0.3s ease;
+      border-radius: 2px;
+    }
+    
+    .hamburger.active span:nth-child(1) {
+      transform: rotate(45deg) translate(6px, 6px);
+    }
+    
+    .hamburger.active span:nth-child(2) {
+      opacity: 0;
+    }
+    
+    .hamburger.active span:nth-child(3) {
+      transform: rotate(-45deg) translate(6px, -6px);
+    }
+
+    /* Fix mobile CTA button wrapping */
     @media (max-width:1200px){
       .container { padding: 0 24px; }
       .hero { gap: 40px; }
@@ -545,15 +574,25 @@
     @media (max-width:768px){
       :root{--max-width:100%}
       .container{padding:0 16px}
-      .nav-inner{padding:12px 16px}
+      .nav-inner{padding:12px 16px; gap: 12px;}
+      
+      /* Hide desktop nav and show hamburger on mobile */
+      nav { display: none; }
+      .hamburger { display: flex; }
+      
+      /* Make mobile CTA button shorter and prevent wrapping */
+      .nav-inner .cta {
+        padding: 8px 12px;
+        font-size: 12px;
+        white-space: nowrap;
+        min-width: auto;
+      }
+      
       .hero h2{font-size:28px; line-height: 1.2;}
       .hero p{font-size:16px;}
       .grid{grid-template-columns:1fr; gap:16px;}
       .portfolio{grid-template-columns:1fr;}
       .packages{gap:16px;}
-      
-      nav { display: none; }
-      .hamburger { display: flex; }
       
       .section-header{flex-direction:column;align-items:flex-start;gap:16px}
       .hero .buttons{flex-direction:column;gap:12px;}
@@ -572,8 +611,14 @@
       .hero{padding:40px 0 60px 0;}
       .service, .pkg, .folio-card{padding:16px;}
       .nav-inner{padding:8px 12px;}
+      
+      /* Even smaller CTA on very small screens */
+      .nav-inner .cta {
+        padding: 6px 10px;
+        font-size: 11px;
+      }
     }
-    
+
     /* Loading Animation */
     @keyframes pulse {
       0%, 100% { opacity: 1; }
@@ -949,11 +994,11 @@
       </a>
 
       <nav aria-label="Main navigation">
-        <!-- Fix navigation links to scroll to correct sections -->
-        <a href="#services" onclick="scrollToSection('services')">Services</a>
-        <a href="#packages" onclick="scrollToSection('packages')">Packages</a>
-        <a href="#portfolio" onclick="scrollToSection('portfolio')">Portfolio</a>
-        <a href="#contact" onclick="scrollToSection('contact')">Contact</a>
+        <!-- Remove onclick handlers, use href only for smooth scrolling -->
+        <a href="#services">Services</a>
+        <a href="#packages">Packages</a>
+        <a href="#portfolio">Portfolio</a>
+        <a href="#contact">Contact</a>
       </nav>
       
       <div class="hamburger" id="hamburger">
@@ -963,17 +1008,18 @@
       </div>
 
       <div>
-        <a class="cta" href="#contact">Book Free Strategy Call</a>
+        <!-- Use href only, remove onclick -->
+        <a class="cta" href="#contact">Book Strategy Call</a>
       </div>
     </div>
     
     <div class="mobile-menu" id="mobileMenu">
-      <!-- Fix mobile menu links to scroll to correct sections -->
-      <a href="#services" onclick="scrollToSection('services'); closeMobileMenu()">Services</a>
-      <a href="#packages" onclick="scrollToSection('packages'); closeMobileMenu()">Packages</a>
-      <a href="#portfolio" onclick="scrollToSection('portfolio'); closeMobileMenu()">Portfolio</a>
-      <a href="#contact" onclick="scrollToSection('contact'); closeMobileMenu()">Contact</a>
-      <a class="cta" href="#contact" onclick="scrollToSection('contact'); closeMobileMenu()">Book Free Strategy Call</a>
+      <!-- Remove onclick handlers from mobile menu links -->
+      <a href="#services">Services</a>
+      <a href="#packages">Packages</a>
+      <a href="#portfolio">Portfolio</a>
+      <a href="#contact">Contact</a>
+      <a class="cta" href="#contact">Book Strategy Call</a>
     </div>
   </header>
 
@@ -985,9 +1031,9 @@
         <h2 class="fade show">We build high-converting websites and viral content that transform visitors into loyal customers.</h2>
         <p class="small fade show">GrowthSmith helps ambitious coaches, local businesses and ecommerce brands scale with precision: premium websites that convert, viral short-form content that engages, and growth systems that deliver results. We work exclusively in USD with clients in USA (30%), Canada+UK (50%), and select international markets (20%).</p>
         <div class="buttons fade show">
-          <!-- Fix Book Free Strategy Call buttons to scroll to contact -->
-          <button class="cta" onclick="scrollToSection('contact')">Book Free Strategy Call</button>
-          <button class="cta secondary" onclick="scrollToSection('portfolio')">View Our Work</button>
+          <!-- Use href only for CTA buttons -->
+          <a class="cta" href="#contact">Book Free Strategy Call</a>
+          <a class="btn-secondary" href="#portfolio">View Our Work</a>
         </div>
 
         <div style="margin-top:32px" class="small fade show">Ready for rapid growth? Book a 15-minute strategy call and we'll send you a personalized 90-second screen recording with three conversion wins for your current site.</div>
@@ -1059,6 +1105,7 @@
             <li>14-day optimization + CTA setup</li>
             <li>Basic analytics integration</li>
           </ul>
+          <!-- Use href only for package CTA buttons -->
           <div style="margin-top:16px"><a href="#contact" class="cta">Start Growth</a></div>
         </div>
 
@@ -1071,6 +1118,7 @@
             <li>Trend analysis + hook optimization</li>
             <li>Monthly performance deep-dive</li>
           </ul>
+          <!-- Use href only for package CTA buttons -->
           <div style="margin-top:16px"><a href="#contact" class="cta">Go Viral</a></div>
         </div>
 
@@ -1083,6 +1131,7 @@
             <li>Complete funnel + automation</li>
             <li>Dedicated growth strategist</li>
           </ul>
+          <!-- Use href only for package CTA buttons -->
           <div style="margin-top:16px"><a href="#contact" class="cta">Scale Enterprise</a></div>
         </div>
       </div>
@@ -1150,7 +1199,8 @@
       <div class="section-header">
         <h2>Why Choose GrowthSmith</h2>
       </div>
-      <div class="card small fade show">
+      <!-- Fix colors to match website theme -->
+      <div class="card small fade show" style="background: var(--card); border: 1px solid var(--border); color: var(--text);">
         We combine advanced web development with viral content strategy — delivering complete growth systems that don't just look premium, but convert visitors into high-value customers. We work exclusively in USD and prioritize clients in USA, Canada & UK markets for maximum ROI and long-term partnerships.
       </div>
     </section>
@@ -1423,6 +1473,28 @@
       }
     }
 
+    document.addEventListener('DOMContentLoaded', function() {
+      // Handle all internal anchor links
+      const anchorLinks = document.querySelectorAll('a[href^="#"]');
+      anchorLinks.forEach(link => {
+        link.addEventListener('click', function(e) {
+          e.preventDefault();
+          const targetId = this.getAttribute('href').substring(1);
+          
+          // Close mobile menu if open
+          const mobileMenu = document.getElementById('mobileMenu');
+          if (mobileMenu && mobileMenu.classList.contains('active')) {
+            closeMobileMenu();
+          }
+          
+          // Scroll to section
+          if (targetId) {
+            scrollToSection(targetId);
+          }
+        });
+      });
+    });
+
     function toggleMobileMenu() {
       const mobileMenu = document.getElementById('mobileMenu');
       const hamburger = document.querySelector('.hamburger');
@@ -1686,9 +1758,3 @@
   </script>
 </body>
 </html>
-
-
-
-
-
-
